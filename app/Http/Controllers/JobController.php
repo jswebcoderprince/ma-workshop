@@ -94,7 +94,7 @@ class JobController extends Controller
         $current = $w->invoices->firstWhere('voided_at', null);
 
         return Inertia::render('jobs/show', [
-            'job' => JobView::row($w, $schedule) + [
+            'job' => array_replace(JobView::row($w, $schedule), [
                 'mileage' => $w->mileage,
                 'customer' => self::customer($w->customer),
                 'vehicle' => $w->vehicle ? self::vehicle($w->vehicle) : null,
@@ -106,7 +106,7 @@ class JobController extends Controller
                         'at' => $l->created_at?->setTimezone(config('workshop.timezone'))->format('Y-m-d H:i'),
                         'changes' => $l->changes,
                     ])->values(),
-            ],
+            ]),
             'lines' => $w->lines->map(fn (WorkOrderLine $l) => self::line($l))->values(),
             'totals' => Invoicing::totals($w->lines, $vatPayer, $vatRate),
             'invoice' => $current ? self::invoiceSummary($current) : null,
@@ -129,11 +129,11 @@ class JobController extends Controller
         $w = $workOrder->load(['customer', 'vehicle', 'mechanic', 'lines']);
 
         return Inertia::render('print/job-card', [
-            'job' => JobView::row($w, $workshop->schedule()) + [
+            'job' => array_replace(JobView::row($w, $workshop->schedule()), [
                 'mileage' => $w->mileage,
                 'customer' => self::customer($w->customer),
                 'vehicle' => $w->vehicle ? self::vehicle($w->vehicle) : null,
-            ],
+            ]),
             'lines' => $w->lines->map(fn (WorkOrderLine $l) => self::line($l))->values(),
             'company' => Settings::get('company'),
             'printedOn' => $workshop->today(),

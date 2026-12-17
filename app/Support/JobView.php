@@ -32,6 +32,7 @@ final class JobView
             'end' => ['date' => $end->date, 'quarter' => $end->quarter, 'time' => $cal->quarterEnd($end->date, $end->quarter)],
             'customer' => ['id' => $w->customer_id, 'name' => $w->customer?->name, 'phone' => $w->customer?->phone],
             'vehicle' => $w->vehicle ? [
+                'id' => $w->vehicle->id,
                 'type' => $w->vehicle->type->value,
                 'make' => $w->vehicle->make_model,
                 'year' => $w->vehicle->year,

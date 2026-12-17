@@ -192,7 +192,8 @@ class CalendarController extends Controller
             }
         }
 
-        return JobView::row($w, $schedule) + [
+        // array_replace, not "+": "+" keeps the short customer and vehicle of the row and drops the full ones below.
+        return array_replace(JobView::row($w, $schedule), [
             'mileage' => $w->mileage,
             'customer' => ['id' => $w->customer_id, 'name' => $w->customer?->name, 'phone' => $w->customer?->phone, 'email' => $w->customer?->email],
             'vehicle' => $w->vehicle ? [
@@ -212,7 +213,7 @@ class CalendarController extends Controller
                     'at' => $l->created_at?->setTimezone(config('workshop.timezone'))->format('Y-m-d H:i'),
                     'changes' => $l->changes,
                 ])->values(),
-        ];
+        ]);
     }
 
     private static function date(mixed $value): ?string

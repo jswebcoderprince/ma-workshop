@@ -174,6 +174,44 @@ class JobCrudTest extends TestCase
         $this->patch("/jobs/{$job->id}", ['description' => 'x', 'vehicle_id' => $foreign->id])->assertSessionHasErrors('vehicle_id');
     }
 
+    /** Client report 2026-12-17: after editing a job in the calendar panel the job card printed without the vehicle. */
+    public function test_editing_the_work_keeps_the_vehicle_on_the_job_and_the_job_card(): void
+    {
+        $this->audi->update(['vin' => 'WAUZZZ4F79N000001']);
+        $this->post('/jobs', $this->booking());
+        $job = WorkOrder::sole();
+
+        $this->patch("/jobs/{$job->id}", ['description' => 'Kitas darbas', 'mileage' => 238802])->assertSessionHasNoErrors();
+        $this->patch("/jobs/{$job->id}", ['description' => 'Kitas darbas', 'mileage' => 238802, 'vehicle_id' => null])->assertSessionHasNoErrors();
+
+        $this->assertSame($this->audi->id, $job->fresh()->vehicle_id);
+        foreach (["/jobs/{$job->id}/card" => 'job', "/jobs/{$job->id}" => 'job', "/calendar?job={$job->id}" => 'selected'] as $url => $prop) {
+            $this->get($url)->assertOk()->assertInertia(fn ($page) => $page
+                ->where("{$prop}.vehicle.id", $this->audi->id)
+                ->where("{$prop}.vehicle.make", $this->audi->make_model)
+                ->where("{$prop}.vehicle.vin", 'WAUZZZ4F79N000001')
+                ->etc());
+        }
+    }
+
+    public function test_lost_vehicles_are_put_back_only_when_there_is_no_doubt(): void
+    {
+        $one = Customer::create(['name' => 'Viena']);
+        $car = Vehicle::create(['customer_id' => $one->id, 'type' => 'car', 'make_model' => 'Mazda CX-5']);
+        $two = Customer::create(['name' => 'Dvi']);
+        Vehicle::create(['customer_id' => $two->id, 'type' => 'car', 'make_model' => 'Audi A4']);
+        Vehicle::create(['customer_id' => $two->id, 'type' => 'car', 'make_model' => 'Audi A6']);
+        [$sure, $unsure] = array_map(fn (Customer $c) => WorkOrder::create([
+            'customer_id' => $c->id, 'mechanic_id' => $this->tomas->id, 'description' => 'x',
+            'start_date' => '2026-11-26', 'start_quarter' => 0, 'duration_quarters' => 1,
+        ]), [$one, $two]);
+
+        (require database_path('migrations/2026_12_17_220000_restore_lost_job_vehicles.php'))->up();
+
+        $this->assertSame($car->id, $sure->fresh()->vehicle_id);
+        $this->assertNull($unsure->fresh()->vehicle_id);
+    }
+
     public function test_delete_unless_invoiced(): void
     {
         $this->post('/jobs', $this->booking());

@@ -72,7 +72,7 @@ export interface JobRow {
     start: { date: string; quarter: number; time: string };
     end: { date: string; quarter: number; time: string };
     customer: { id: number; name: string; phone: string | null };
-    vehicle: { type: VehicleType; make: string; year: number | null; plate: string | null } | null;
+    vehicle: { id: number; type: VehicleType; make: string; year: number | null; plate: string | null } | null;
     mechanic: MechanicView | null;
 }
 

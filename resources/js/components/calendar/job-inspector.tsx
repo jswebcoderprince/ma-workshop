@@ -428,11 +428,12 @@ export function DetailsForm({
     job,
     onDone,
 }: {
-    job: Pick<JobDetail, 'id' | 'description' | 'mileage'> & { vehicle: { id: number } | null };
+    job: Pick<JobDetail, 'id' | 'description' | 'mileage'>;
     onDone: () => void;
 }) {
     const t = useT();
-    const form = useForm({ description: job.description, mileage: job.mileage ?? '', vehicle_id: job.vehicle?.id ?? null });
+    // The vehicle is not edited here, so it is not sent: sending an empty one used to take it off the job.
+    const form = useForm({ description: job.description, mileage: job.mileage ?? '' });
     return (
         <div className="flex flex-col gap-2.5">
             <Field label={t('Work to be done')} error={form.errors.description}>

@@ -84,6 +84,10 @@ class WorkOrderController extends Controller
             'mileage' => ['nullable', 'integer', 'min:0', 'max:9999999'],
             'vehicle_id' => ['nullable', 'integer', Rule::exists('vehicles', 'id')->where('customer_id', $workOrder->customer_id)],
         ]);
+        // An edit that says nothing about the vehicle must never take it off the job (it is on the job card and invoice).
+        if (($v['vehicle_id'] ?? null) === null) {
+            unset($v['vehicle_id']);
+        }
         $workOrder->update($v);
         ActivityLog::record('job.updated', $workOrder, $workOrder->getChanges());
 
