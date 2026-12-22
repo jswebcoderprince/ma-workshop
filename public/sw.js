@@ -3,7 +3,7 @@
  * It does not make the planner work offline (not in v1): pages and data always come from the server,
  * and without a connection the owner sees /offline.html instead of the browser's error page.
  */
-const CACHE = 'maw-v1';
+const CACHE = 'maw-v2'; // v2: new logo and icons (2026-12-22)
 const PRECACHE = ['/offline.html', '/favicon.svg', '/icon-192.png'];
 
 self.addEventListener('install', (event) => {

@@ -1,5 +1,5 @@
 import { SidebarInstall } from '@/components/install-app';
-import { LogoMark } from '@/components/logo';
+import { BrandLogo } from '@/components/logo';
 import { useAppearance } from '@/hooks/use-appearance';
 import { initials } from '@/lib/format';
 import { useT } from '@/lib/i18n';
@@ -294,11 +294,7 @@ export function AppSidebar({ mini, onToggle }: { mini: boolean; onToggle: () => 
             {/* logo row, as tall as the header next to it */}
             <div className="flex h-16 shrink-0 items-center overflow-hidden pl-[19px]">
                 <Link href={route('overview')} className="flex min-w-0 items-center gap-3" title={workshop.name}>
-                    <LogoMark size={32} className="text-fg" />
-                    <span className={cn('min-w-0 leading-[1.15] whitespace-nowrap transition-opacity duration-200', mini && 'opacity-0')}>
-                        <span className="text-fg block truncate text-[15px] font-semibold tracking-[-0.01em]">{workshop.name}</span>
-                        <span className="text-muted-foreground block text-[12px]">{t('Workshop planner')}</span>
-                    </span>
+                    {mini ? <BrandLogo variant="mark" height={10} /> : <BrandLogo height={46} />}
                 </Link>
             </div>
 

@@ -1,4 +1,4 @@
-import { LogoMark } from '@/components/logo';
+import { BrandLogo } from '@/components/logo';
 import { useT } from '@/lib/i18n';
 import type { Party } from '@/types';
 import { Head } from '@inertiajs/react';
@@ -42,7 +42,7 @@ export function SheetCompany({ company }: { company: Party }) {
     const contact = [company.phone, company.email].filter(Boolean).join(' · ');
     return (
         <div className="flex items-center gap-3">
-            <LogoMark size={46} className="text-[#141618]" />
+            <BrandLogo on="light" height={52} />
             <div className="leading-tight">
                 <div className="text-[16px] font-semibold">{company.name}</div>
                 {company.address && <div className="text-[11px] text-[#555]">{company.address}</div>}

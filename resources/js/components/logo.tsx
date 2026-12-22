@@ -1,21 +1,40 @@
 import { cn } from '@/lib/utils';
 
-/**
- * MA Engine Lab mark, drawn after the logo on maenginelab.lt: a white "M" of two peaks with a teal "A"
- * laid over its last leg. Placeholder until the client sends the logo file; swap the paths then.
+/*
+ * MA Engine Lab logo (file from the client, 2026-12-22, public/brand/). The original has light grey parts for dark
+ * backgrounds; the "on-light" copy has them dark grey so the logo stays readable on white. Teal is the same in both.
+ * "mark" is the MA sign alone, for small places such as the collapsed menu.
  */
-export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
+const RATIO = { full: 616 / 258, mark: 596 / 170 } as const;
+
+export function BrandLogo({
+    variant = 'full',
+    on = 'auto',
+    height,
+    className,
+}: {
+    variant?: 'full' | 'mark';
+    /** auto: follows light/dark mode. light / dark: the background is always that (print, login side). */
+    on?: 'auto' | 'light' | 'dark';
+    height: number;
+    className?: string;
+}) {
+    const file = variant === 'full' ? 'ma-logo' : 'ma-mark';
+    const size = { height, width: Math.round(height * RATIO[variant]) };
+    const img = (tone: 'light' | 'dark', extra?: string) => (
+        <img
+            src={`/brand/${file}-on-${tone}.svg`}
+            alt="MA Engine Lab"
+            draggable={false}
+            {...size}
+            className={cn('block max-w-none shrink-0 select-none', extra, className)}
+        />
+    );
+    if (on !== 'auto') return img(on);
     return (
-        <svg viewBox="0 0 48 26" width={size} height={(size * 26) / 48} className={cn('shrink-0', className)} aria-hidden="true">
-            <path
-                d="M2 24 10 4l6.5 11L23 4l4.3 10.8"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3.4"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-            />
-            <path d="M34 2 46 24h-6.8l-5.2-10.2L28.8 24H22z" fill="var(--brand, #1fa5a8)" />
-        </svg>
+        <>
+            {img('light', 'dark:hidden')}
+            {img('dark', 'hidden dark:block')}
+        </>
     );
 }

@@ -1,6 +1,6 @@
 import { AppSidebar, useNav } from '@/components/app-sidebar';
 import { PhoneInstallBanner, useInstallAction } from '@/components/install-app';
-import { LogoMark } from '@/components/logo';
+import { BrandLogo } from '@/components/logo';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -104,8 +104,7 @@ export default function AppLayout({
                 {/* ---------- header ---------- */}
                 <header className="border-line bg-panel/95 sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4 shadow-[0_1px_8px_rgba(0,0,0,.04)] backdrop-blur md:h-16 md:px-6">
                     <span className="flex min-w-0 items-center gap-2 md:hidden">
-                        <LogoMark size={30} className="text-fg" />
-                        <span className="truncate text-[15px] font-semibold">{workshop.name}</span>
+                        <BrandLogo height={36} />
                     </span>
                     <nav className="hidden min-w-0 items-center gap-1.5 text-[12.5px] md:flex" aria-label="Breadcrumb">
                         <Link

@@ -1,4 +1,4 @@
-import { LogoMark } from '@/components/logo';
+import { BrandLogo } from '@/components/logo';
 import { Button, Card, Field, TextInput } from '@/components/ui-kit';
 import { useT } from '@/lib/i18n';
 import type { SharedData } from '@/types';
@@ -27,11 +27,8 @@ export default function Login({ status }: { status?: string }) {
             {/* brand side (desktop): the graphite and teal of the sidebar, with a week of quarters as the picture */}
             <aside className="bg-side text-side-fg hidden flex-col justify-between p-12 lg:flex">
                 <div className="flex items-center gap-3">
-                    <LogoMark size={44} className="text-white" />
-                    <div className="leading-tight">
-                        <div className="text-[17px] font-semibold text-white">{workshop.name}</div>
-                        <div className="text-side-muted text-[13px]">{t('Workshop planner')}</div>
-                    </div>
+                    <BrandLogo on="dark" height={72} />
+                    <div className="text-side-muted border-side-line border-l pl-4 text-[13px]">{t('Workshop planner')}</div>
                 </div>
                 <WeekPattern />
                 <div className="text-side-dim text-[12.5px]">
@@ -41,12 +38,9 @@ export default function Login({ status }: { status?: string }) {
 
             <div className="bg-canvas grid place-items-center px-4 py-10">
                 <div className="w-full max-w-[400px]">
-                    <div className="mb-6 flex items-center justify-center gap-3 lg:hidden">
-                        <LogoMark size={40} className="text-fg" />
-                        <div className="leading-tight">
-                            <div className="text-lg font-semibold">{workshop.name}</div>
-                            <div className="text-muted-foreground text-[13px]">{t('Workshop planner')}</div>
-                        </div>
+                    <div className="mb-6 flex flex-col items-center gap-1.5 lg:hidden">
+                        <BrandLogo height={64} />
+                        <div className="text-muted-foreground text-[13px]">{t('Workshop planner')}</div>
                     </div>
                     <Card className="p-7">
                         <h1 className="text-[21px] font-semibold tracking-[-0.01em]">{t('Log in')}</h1>
