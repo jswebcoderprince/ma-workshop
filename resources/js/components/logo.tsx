@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils';
  * backgrounds; the "on-light" copy has them dark grey so the logo stays readable on white. Teal is the same in both.
  * "mark" is the MA sign alone, for small places such as the collapsed menu.
  */
-const RATIO = { full: 616 / 258, mark: 596 / 170 } as const;
+// The files are cut to the edges of the drawing, so a height here is the logo's real height.
+const RATIO = { full: 593 / 238, mark: 588 / 162 } as const;
 
 export function BrandLogo({
     variant = 'full',

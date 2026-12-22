@@ -26,10 +26,7 @@ export default function Login({ status }: { status?: string }) {
 
             {/* brand side (desktop): the graphite and teal of the sidebar, with a week of quarters as the picture */}
             <aside className="bg-side text-side-fg hidden flex-col justify-between p-12 lg:flex">
-                <div className="flex items-center gap-3">
-                    <BrandLogo on="dark" height={72} />
-                    <div className="text-side-muted border-side-line border-l pl-4 text-[13px]">{t('Workshop planner')}</div>
-                </div>
+                <BrandLogo on="dark" height={84} />
                 <WeekPattern />
                 <div className="text-side-dim text-[12.5px]">
                     © {new Date().getFullYear()} {workshop.name}
@@ -38,9 +35,8 @@ export default function Login({ status }: { status?: string }) {
 
             <div className="bg-canvas grid place-items-center px-4 py-10">
                 <div className="w-full max-w-[400px]">
-                    <div className="mb-6 flex flex-col items-center gap-1.5 lg:hidden">
+                    <div className="mb-7 flex justify-center lg:hidden">
                         <BrandLogo height={64} />
-                        <div className="text-muted-foreground text-[13px]">{t('Workshop planner')}</div>
                     </div>
                     <Card className="p-7">
                         <h1 className="text-[21px] font-semibold tracking-[-0.01em]">{t('Log in')}</h1>

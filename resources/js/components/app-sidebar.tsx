@@ -292,9 +292,10 @@ export function AppSidebar({ mini, onToggle }: { mini: boolean; onToggle: () => 
             )}
         >
             {/* logo row, as tall as the header next to it */}
-            <div className="flex h-16 shrink-0 items-center overflow-hidden pl-[19px]">
-                <Link href={route('overview')} className="flex min-w-0 items-center gap-3" title={workshop.name}>
-                    {mini ? <BrandLogo variant="mark" height={10} /> : <BrandLogo height={46} />}
+            {/* expanded: the logo starts where the menu icons start; collapsed: the MA sign, centred */}
+            <div className={cn('flex h-16 shrink-0 items-center overflow-hidden', mini ? 'justify-center' : 'pl-[26px]')}>
+                <Link href={route('overview')} className="flex min-w-0 items-center" title={workshop.name}>
+                    {mini ? <BrandLogo variant="mark" height={11} /> : <BrandLogo height={40} />}
                 </Link>
             </div>
 

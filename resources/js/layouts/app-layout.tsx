@@ -103,9 +103,9 @@ export default function AppLayout({
             >
                 {/* ---------- header ---------- */}
                 <header className="border-line bg-panel/95 sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4 shadow-[0_1px_8px_rgba(0,0,0,.04)] backdrop-blur md:h-16 md:px-6">
-                    <span className="flex min-w-0 items-center gap-2 md:hidden">
-                        <BrandLogo height={36} />
-                    </span>
+                    <Link href={route('overview')} className="flex min-w-0 items-center md:hidden" aria-label={workshop.name}>
+                        <BrandLogo height={30} />
+                    </Link>
                     <nav className="hidden min-w-0 items-center gap-1.5 text-[12.5px] md:flex" aria-label="Breadcrumb">
                         <Link
                             href={route('overview')}

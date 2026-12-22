@@ -37,17 +37,11 @@ export function PrintSheet({ title, back, children }: { title: string; back: str
     );
 }
 
-/** Company block at the top of printed pages. */
+/** Top of printed pages: the logo alone (the seller's details are in the invoice's own seller block). */
 export function SheetCompany({ company }: { company: Party }) {
-    const contact = [company.phone, company.email].filter(Boolean).join(' · ');
     return (
-        <div className="flex items-center gap-3">
-            <BrandLogo on="light" height={52} />
-            <div className="leading-tight">
-                <div className="text-[16px] font-semibold">{company.name}</div>
-                {company.address && <div className="text-[11px] text-[#555]">{company.address}</div>}
-                {contact && <div className="text-[11px] text-[#555]">{contact}</div>}
-            </div>
+        <div aria-label={company.name}>
+            <BrandLogo on="light" height={60} />
         </div>
     );
 }
