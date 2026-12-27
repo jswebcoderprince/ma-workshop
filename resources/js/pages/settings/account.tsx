@@ -21,10 +21,18 @@ export default function Account({ user, locked }: { user: { name: string; email:
 
     if (locked) {
         return (
-            <SettingsLayout title={t('Account')} description={t('Your login to this app.')}>
-                <p className="font-semibold">{user.name}</p>
-                <p className="text-fg-2">{user.email}</p>
-                <p className="text-muted-foreground mt-3 text-[13.5px]">{t('This developer login can only be changed on the server.')}</p>
+            <SettingsLayout title={t('Account')} description={t('The owner’s login to this app.')}>
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Field label={t('Name')}>
+                        <TextInput readOnly value={user.name} />
+                    </Field>
+                    <Field label={t('Email')}>
+                        <TextInput readOnly value={user.email} />
+                    </Field>
+                </div>
+                <p className="text-muted-foreground mt-4 text-[13.5px]">
+                    {t('The owner changes the name, email and password here after signing in.')}
+                </p>
             </SettingsLayout>
         );
     }

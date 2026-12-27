@@ -195,7 +195,7 @@ export default function AppLayout({
                             <DropdownMenuContent align="end" className="w-56">
                                 <DropdownMenuLabel className="font-normal">
                                     <div className="font-medium">{user.name}</div>
-                                    <div className="text-muted-foreground text-xs">{user.email}</div>
+                                    {user.email && <div className="text-muted-foreground text-xs">{user.email}</div>}
                                 </DropdownMenuLabel>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem asChild>

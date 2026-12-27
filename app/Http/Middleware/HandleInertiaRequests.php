@@ -31,7 +31,10 @@ class HandleInertiaRequests extends Middleware
         $user = $request->user();
 
         return array_merge(parent::share($request), [
-            'auth' => ['user' => $user?->only('id', 'name', 'email')],
+            // The support login shows the workshop's name instead of its own name and email.
+            'auth' => ['user' => $user?->is_developer
+                ? ['id' => $user->id, 'name' => 'MA Engine Lab', 'email' => null]
+                : $user?->only('id', 'name', 'email')],
             'locale' => app()->getLocale(),
             'translations' => fn () => Translations::for(app()->getLocale()),
             'workshop' => fn () => [

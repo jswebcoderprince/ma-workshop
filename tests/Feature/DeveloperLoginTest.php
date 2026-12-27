@@ -38,15 +38,19 @@ class DeveloperLoginTest extends TestCase
 
     public function test_it_cannot_be_changed_from_the_app(): void
     {
+        User::factory()->create(['name' => 'Savininkas', 'email' => 'owner@example.test']);
         $password = $this->makeLogin();
         $dev = User::firstWhere('email', self::EMAIL);
         $before = $dev->getAttributes();
         $this->actingAs($dev);
 
-        $this->get('/settings/account')->assertInertia(fn ($page) => $page->where('locked', true));
+        $this->get('/settings/account')->assertDontSee(self::EMAIL)->assertInertia(fn ($page) => $page
+            ->where('locked', true)->where('user', ['name' => 'Savininkas', 'email' => 'owner@example.test'])
+            ->where('auth.user.name', 'MA Engine Lab')->where('auth.user.email', null));
         $this->patch('/settings/account', ['name' => 'X', 'email' => 'x@example.test'])->assertForbidden();
         $this->put('/settings/password', ['current_password' => $password, 'password' => 'New-pass-12345', 'password_confirmation' => 'New-pass-12345'])->assertForbidden();
         $this->assertSame($before, $dev->fresh()->getAttributes());
+        $this->assertSame(['Savininkas', 'owner@example.test'], array_values(User::firstWhere('name', 'Savininkas')->only('name', 'email')));
     }
 
     public function test_the_owner_still_changes_their_own_account_and_cannot_become_a_developer(): void
@@ -56,6 +60,8 @@ class DeveloperLoginTest extends TestCase
 
         $this->get('/settings/account')->assertInertia(fn ($page) => $page->where('locked', false));
         $this->patch('/settings/account', ['name' => 'Savininkas', 'email' => 'owner@example.test', 'is_developer' => true])->assertSessionHasNoErrors();
+        $this->put('/settings/password', ['current_password' => 'password', 'password' => 'New-pass-12345', 'password_confirmation' => 'New-pass-12345'])->assertSessionHasNoErrors();
+        $this->assertTrue(password_verify('New-pass-12345', $owner->fresh()->password));
         $this->assertSame(['Savininkas', false], [$owner->fresh()->name, $owner->fresh()->is_developer]);
     }
 

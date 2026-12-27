@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
 use App\Models\ActivityLog;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -17,9 +18,13 @@ class AccountController extends Controller
 {
     public function edit(Request $request): Response
     {
+        $locked = (bool) $request->user()->is_developer;
+        // The support login sees the owner's account, read-only: only the owner changes it, after signing in.
+        $user = $locked ? User::query()->where('is_developer', false)->orderBy('id')->firstOrFail() : $request->user();
+
         return Inertia::render('settings/account', [
-            'user' => $request->user()->only('name', 'email'),
-            'locked' => (bool) $request->user()->is_developer,
+            'user' => $user->only('name', 'email'),
+            'locked' => $locked,
         ]);
     }
 
