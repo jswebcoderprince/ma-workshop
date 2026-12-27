@@ -101,6 +101,9 @@ class CustomerController extends Controller
         if ($customer->workOrders()->exists()) {
             return back()->withErrors(['customer' => __('This customer has jobs and cannot be deleted.')]);
         }
+        if ($customer->quotes()->exists()) {
+            return back()->withErrors(['customer' => __('This customer has quotes and cannot be deleted.')]);
+        }
         ActivityLog::record('customer.deleted', null, $customer->only(['id', 'name', 'phone']));
         $customer->delete();
 

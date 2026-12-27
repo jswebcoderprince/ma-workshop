@@ -49,3 +49,31 @@ export function SheetCompany({ company }: { company: Party }) {
 export function SheetLabel({ children }: { children: ReactNode }) {
     return <div className="mb-1 text-[10.5px] font-semibold text-[#666]">{children}</div>;
 }
+
+/** Seller or buyer block on printed invoices and quotes. */
+export function PartyBlock({ title, party, code }: { title: string; party: Party; code?: string | null }) {
+    const t = useT();
+    const rows: [string, string | null | undefined][] = [
+        [t('Company code'), code],
+        [t('VAT code'), party.vat_code],
+        [t('Address'), party.address],
+        [t('Phone'), party.phone],
+        [t('Email'), party.email],
+    ];
+    return (
+        <div>
+            <SheetLabel>{title}</SheetLabel>
+            <div className="text-[14px] font-semibold">{party.name}</div>
+            <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-[11.5px]">
+                {rows
+                    .filter(([, v]) => v)
+                    .map(([k, v]) => (
+                        <div key={k} className="contents">
+                            <dt className="text-[#666]">{k}</dt>
+                            <dd>{v}</dd>
+                        </div>
+                    ))}
+            </dl>
+        </div>
+    );
+}

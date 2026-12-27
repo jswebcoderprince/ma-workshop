@@ -7,6 +7,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\MechanicController;
 use App\Http\Controllers\OverviewController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\TimeOffController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\WorkOrderController;
@@ -53,6 +54,19 @@ Route::middleware('auth')->group(function () {
     Route::post('jobs/{workOrder}/lines', [WorkOrderLineController::class, 'store'])->name('lines.store');
     Route::patch('lines/{workOrderLine}', [WorkOrderLineController::class, 'update'])->name('lines.update');
     Route::delete('lines/{workOrderLine}', [WorkOrderLineController::class, 'destroy'])->name('lines.destroy');
+
+    Route::get('quotes', [QuoteController::class, 'index'])->name('quotes');
+    Route::post('quotes', [QuoteController::class, 'store'])->name('quotes.store');
+    Route::get('quotes/{quote}', [QuoteController::class, 'show'])->name('quotes.show');
+    Route::patch('quotes/{quote}', [QuoteController::class, 'update'])->name('quotes.update');
+    Route::delete('quotes/{quote}', [QuoteController::class, 'destroy'])->name('quotes.destroy');
+    Route::post('quotes/{quote}/status', [QuoteController::class, 'status'])->name('quotes.status');
+    Route::get('quotes/{quote}/print', [QuoteController::class, 'print'])->name('quotes.print');
+    Route::get('quotes/{quote}/book', [QuoteController::class, 'book'])->name('quotes.book');
+    Route::post('quotes/{quote}/attach/{workOrder}', [QuoteController::class, 'attach'])->name('quotes.attach');
+    Route::post('quotes/{quote}/lines', [QuoteController::class, 'storeLine'])->name('quote-lines.store');
+    Route::patch('quote-lines/{quoteLine}', [QuoteController::class, 'updateLine'])->name('quote-lines.update');
+    Route::delete('quote-lines/{quoteLine}', [QuoteController::class, 'destroyLine'])->name('quote-lines.destroy');
 
     Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices');
     Route::post('jobs/{workOrder}/invoice', [InvoiceController::class, 'store'])->name('invoices.store');

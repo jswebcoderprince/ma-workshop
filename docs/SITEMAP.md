@@ -30,6 +30,9 @@ flowchart LR
 | `/jobs/{job}/card` | Job card | A4 print layout |
 | `/customers` | Customers | search name/phone/plate; customer drawer with vehicles and job history; new job for this customer |
 | `/mechanics` | Mechanics | list, add/edit, working days, vehicle types; holidays and days off; workshop closed days |
+| `/quotes` | Quotes | list (open / accepted / declined), new quote sheet |
+| `/quotes/{quote}` | Quote | lines, totals, valid until, notes; accept into a new job (calendar form) or a booked job; declined |
+| `/quotes/{quote}/print` | Quote | A4 print layout ("Komercinis pasiūlymas") |
 | `/invoices` | Invoices | list, filter by month; open, print, void |
 | `/invoices/{invoice}` | Invoice | A4 print layout |
 | `/jobs/{job}/invoice/create` | Issue invoice | edit lines, preview, issue |

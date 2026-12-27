@@ -31,6 +31,7 @@ interface Props {
     next: { date: string; quarter: number };
     hours: Hours;
     selected: JobDetail | null;
+    fromQuote: { id: number; number: string; customerId: number; vehicleId: number | null; title: string; lines: number } | null;
 }
 
 type Focus = 'all' | 'in_progress' | 'waiting_parts' | 'warning' | 'call';
@@ -57,7 +58,7 @@ function setParam(param: string, value: string | number | null, only?: string[])
 }
 
 export default function Calendar(props: Props) {
-    const { view, anchor, today, from, days, mechanics, jobs, summary, filters, options, next, hours, selected } = props;
+    const { view, anchor, today, from, days, mechanics, jobs, summary, filters, options, next, hours, selected, fromQuote } = props;
     const t = useT();
     const locale = useLocale();
     const desktop = useMedia('(min-width: 768px)');
@@ -80,10 +81,16 @@ export default function Calendar(props: Props) {
             date: url.searchParams.get('d') ?? undefined,
             quarter: num('q'),
             duration: num('len'),
-            customerId: num('customer'),
+            customerId: fromQuote?.customerId ?? num('customer'),
+            ...(fromQuote && {
+                vehicleId: fromQuote.vehicleId,
+                description: fromQuote.title,
+                quote: { id: fromQuote.id, number: fromQuote.number, lines: fromQuote.lines },
+            }),
         });
-        ['new', 'm', 'd', 'q', 'len', 'customer'].forEach((k) => url.searchParams.delete(k));
+        ['new', 'm', 'd', 'q', 'len', 'customer', 'quote'].forEach((k) => url.searchParams.delete(k));
         window.history.replaceState(window.history.state, '', url.pathname + url.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page opens
     }, []);
 
     // N = new job (when not typing and nothing else is open).

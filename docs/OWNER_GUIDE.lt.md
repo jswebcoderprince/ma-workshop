@@ -158,6 +158,24 @@ Išrašytos sąskaitos keisti negalima. Jei kas nors negerai, paspauskite **Anul
 panaudotas (todėl numeracijoje nėra tarpų); pataisykite eilutes ir išrašykite naują sąskaitą su kitu numeriu. Visos
 sąskaitos pateikiamos skiltyje **Sąskaitos**.
 
+### Kainų pasiūlymas
+
+Kai klientas pirmiausia nori sužinoti kainą, vietoj sąskaitos paruoškite **pasiūlymą**. Pasiūlymai turi savo numerius
+(PAS-0001, PAS-0002 …), sąskaitų numeriai nenaudojami.
+
+1. Meniu **Pasiūlymai** → **Naujas pasiūlymas**. Pasirinkite klientą (arba **Naujas klientas**), transporto priemonę,
+   jei ją žinote, ir aprašykite darbus. Spauskite **Sukurti pasiūlymą**.
+2. Pridėkite darbų ir detalių eilutes taip pat, kaip darbo puslapyje. Bendra suma rodoma apačioje.
+3. **Spausdinti / PDF**: atspausdinkite arba pasirinkite „Išsaugoti kaip PDF“ ir išsiųskite klientui. Pasiūlyme nurodyta
+   **Galioja iki** – numatyta 14 dienų; datą pakeisti ir pastabų pridėti galite paspaudę **Redaguoti**.
+4. Klientui sutikus, spauskite **Priimtas: rezervuoti darbą**. Atsidarys darbo forma su jau įrašytu klientu, transporto
+   priemone ir darbais; pasirinkite mechaniką bei laiką ir spauskite **Rezervuoti**. Visos pasiūlymo eilutės pateks į naują
+   darbą. Jei darbas jau rezervuotas, naudokite **Pridėti prie jau rezervuoto darbo**.
+5. Atlikus darbą, sąskaitą išrašykite darbo puslapyje kaip įprasta – nieko nereikia vesti iš naujo.
+
+Jei klientas atsisako, spauskite **Klientas atsisakė**. Vėliau pasiūlymą galima atnaujinti. Priimtas pasiūlymas
+užrakinamas, jame matyti, į kurį darbą jis perkeltas.
+
 ## 9. Klientai
 
 **Klientai**: visi klientai su telefonu, transporto priemonėmis, darbais ir kitu vizitu. Ieškokite pagal vardą,

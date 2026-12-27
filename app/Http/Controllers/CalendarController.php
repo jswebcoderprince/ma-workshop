@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\Mechanic;
+use App\Models\Quote;
 use App\Models\Vehicle;
 use App\Models\WorkOrder;
 use App\Scheduling\Availability;
@@ -103,6 +104,10 @@ class CalendarController extends Controller
             // Opening time and quarters per ISO weekday, so forms can show quarter times for any date.
             'hours' => Workshop::hours(),
             'selected' => fn () => ($id = $request->integer('job')) ? $this->detail(WorkOrder::find($id), $schedule, $next) : null,
+            // "Book a job" from a quote: the form opens with its customer, vehicle and work.
+            'fromQuote' => fn () => ($q = Quote::query()->whereKey($request->integer('quote'))->where('status', 'open')->first())
+                ? ['id' => $q->id, 'number' => $q->displayNumber(), 'customerId' => $q->customer_id, 'vehicleId' => $q->vehicle_id, 'title' => $q->title, 'lines' => $q->lines()->count()]
+                : null,
         ]);
     }
 

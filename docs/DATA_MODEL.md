@@ -115,6 +115,16 @@ Frozen copy at the time of issue. Editing the job afterwards does not change an 
 ### invoice_lines
 Same columns as `work_order_lines` plus `line_total_cents`.
 
+### quotes (added 2026-12-27)
+
+Price proposals. `number` (own series, shown `PAS-0001`, never an invoice number), `customer_id`, `vehicle_id`
+(optional), `title` (the work), `notes`, `issued_on`, `valid_until`, `status` (open / accepted / declined),
+`work_order_id` (the job it went into when accepted), `accepted_at`.
+
+### quote_lines
+
+Same columns as `work_order_lines`, belonging to a quote. Copied into the job's lines on acceptance.
+
 ### settings
 Key-value (`key` string unique, `value` json). Keys:
 `locale` (`lt`/`en`), `company` (name, code, vat_code, address, bank, phone, email, logo path),

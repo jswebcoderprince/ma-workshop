@@ -70,6 +70,7 @@ export function JobInspector({
         'job.status': t('Status changed'),
         'job.informed': t('Customer informed'),
         'job.updated': t('Details edited'),
+        'job.from_quote': t('Lines from a quote'),
     };
 
     return (
@@ -424,13 +425,7 @@ function MoveForm({ job, mechanics, hours, onDone }: { job: JobDetail; mechanics
     );
 }
 
-export function DetailsForm({
-    job,
-    onDone,
-}: {
-    job: Pick<JobDetail, 'id' | 'description' | 'mileage'>;
-    onDone: () => void;
-}) {
+export function DetailsForm({ job, onDone }: { job: Pick<JobDetail, 'id' | 'description' | 'mileage'>; onDone: () => void }) {
     const t = useT();
     // The vehicle is not edited here, so it is not sent: sending an empty one used to take it off the job.
     const form = useForm({ description: job.description, mileage: job.mileage ?? '' });

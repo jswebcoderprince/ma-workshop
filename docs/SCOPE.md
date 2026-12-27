@@ -60,6 +60,7 @@ Anything new goes to version 2 with its own estimate.
 | 2026-11-22 | Store customer contact and vehicle details for reuse. | Client answer 5 |
 | 2026-11-22 | Website enquiries later; v1 is internal scheduling. | Client answer 6 |
 | 2026-11-23 | "Could move earlier" is a suggestion list; moved bookings stay highlighted until "Customer informed". Overlaps allowed with a warning. Saturday = 2 quarters. | Client: "Yea that sounds good. Do as you think its the best." |
+| 2026-12-27 | Quotations: a price proposal with labour and parts, printed as PDF, own numbers (PAS-0001) so no invoice number is used; when accepted, its lines go into a new or booked job and the job's invoice is issued as before. | Client request (WhatsApp) |
 | 2026-11-23 | Add job cards and simple invoices (see table above). | Client request + our reply |
 | 2026-11-23 | Standalone Laravel + React web app on `workshop.maenginelab.lt`, client's existing Hostinger plan. | Internal |
 | 2026-11-23 | UI in Lithuanian and English, switch in Settings. English during development, Lithuanian on delivery. | Internal |

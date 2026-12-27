@@ -7,10 +7,12 @@ use App\Enums\WorkOrderStatus;
 use App\Models\ActivityLog;
 use App\Models\Customer;
 use App\Models\Mechanic;
+use App\Models\Quote;
 use App\Models\Vehicle;
 use App\Models\WorkOrder;
 use App\Scheduling\Position;
 use App\Scheduling\Schedule;
+use App\Support\Quoting;
 use App\Support\Workshop;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,6 +45,8 @@ class WorkOrderController extends Controller
             'duration' => ['required', 'integer', 'min:1', 'max:'.self::MAX_QUARTERS],
             'mileage' => ['nullable', 'integer', 'min:0', 'max:9999999'],
             'view' => ['nullable', Rule::in(['day', 'week', 'month'])],
+            // Booked from an open quote: its lines come into the new job.
+            'quote_id' => ['nullable', 'integer', Rule::exists('quotes', 'id')->where('status', 'open')],
         ]);
 
         if (! $workshop->calendar()->isValid(new Position($v['date'], (int) $v['quarter']))) {
@@ -70,6 +74,9 @@ class WorkOrderController extends Controller
             ]);
         });
         ActivityLog::record('job.created', $job, ['date' => $v['date'], 'quarter' => $v['quarter'], 'duration' => $v['duration'], 'mechanic_id' => $v['mechanic_id']]);
+        if (! empty($v['quote_id'])) {
+            Quoting::accept(Quote::findOrFail($v['quote_id']), $job);
+        }
 
         return redirect()
             ->route('calendar', ['view' => $v['view'] ?? 'week', 'date' => $v['date'], 'job' => $job->id])

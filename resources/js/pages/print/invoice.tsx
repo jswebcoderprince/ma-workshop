@@ -1,4 +1,4 @@
-import { PrintSheet, SheetCompany, SheetLabel } from '@/components/print-sheet';
+import { PartyBlock, PrintSheet, SheetCompany } from '@/components/print-sheet';
 import { useLocale, useT } from '@/lib/i18n';
 import { money, qty } from '@/lib/money';
 import { useUnitLabel } from '@/lib/units';
@@ -127,32 +127,5 @@ export default function InvoicePrint({ invoice }: { invoice: Invoice }) {
                 </section>
             </div>
         </PrintSheet>
-    );
-}
-
-function PartyBlock({ title, party, code }: { title: string; party: Party; code?: string | null }) {
-    const t = useT();
-    const rows: [string, string | null | undefined][] = [
-        [t('Company code'), code],
-        [t('VAT code'), party.vat_code],
-        [t('Address'), party.address],
-        [t('Phone'), party.phone],
-        [t('Email'), party.email],
-    ];
-    return (
-        <div>
-            <SheetLabel>{title}</SheetLabel>
-            <div className="text-[14px] font-semibold">{party.name}</div>
-            <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-[11.5px]">
-                {rows
-                    .filter(([, v]) => v)
-                    .map(([k, v]) => (
-                        <div key={k} className="contents">
-                            <dt className="text-[#666]">{k}</dt>
-                            <dd>{v}</dd>
-                        </div>
-                    ))}
-            </dl>
-        </div>
     );
 }

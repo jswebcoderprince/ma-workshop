@@ -20,6 +20,11 @@ class Customer extends Model
         return $this->hasMany(WorkOrder::class);
     }
 
+    public function quotes(): HasMany
+    {
+        return $this->hasMany(Quote::class);
+    }
+
     /** Name, phone (any formatting) or plate. */
     public function scopeSearch(Builder $q, ?string $term): Builder
     {

@@ -16,6 +16,10 @@ export interface Prefill {
     quarter?: number;
     duration?: number;
     customerId?: number;
+    /** Booked from an accepted quote: its vehicle, work and lines come along. */
+    vehicleId?: number | null;
+    description?: string;
+    quote?: { id: number; number: string; lines: number };
 }
 
 type Found = { id: number; name: string; phone: string | null; vehicles: VehicleView[] };
@@ -60,7 +64,8 @@ export function JobForm({
         vehicle_id: null as number | null,
         vehicle: { type: 'car' as VehicleType, make_model: '', year: '', plate: '' },
         mechanic_id: prefill.mechanicId ?? mechanics[0]?.id ?? 0,
-        description: '',
+        description: prefill.description ?? '',
+        quote_id: prefill.quote?.id ?? null,
         date: prefill.date ?? next.date,
         quarter: prefill.quarter ?? (prefill.date ? 0 : next.quarter),
         duration: prefill.duration ?? 4,
@@ -144,7 +149,8 @@ export function JobForm({
         setNewCustomer(false);
         setResults([]);
         setNewVehicle(c.vehicles.length === 0);
-        form.setData((data) => ({ ...data, customer_id: c.id, vehicle_id: c.vehicles.length === 1 ? c.vehicles[0].id : null }));
+        const given = prefill.vehicleId && c.vehicles.some((v) => v.id === prefill.vehicleId) ? prefill.vehicleId : null;
+        form.setData((data) => ({ ...data, customer_id: c.id, vehicle_id: given ?? (c.vehicles.length === 1 ? c.vehicles[0].id : null) }));
     }
 
     function clearCustomer() {
@@ -209,6 +215,11 @@ export function JobForm({
         >
             <form id="job-form" onSubmit={submit} className="flex flex-col gap-5">
                 {/* 1. customer */}
+                {prefill.quote && (
+                    <p className="border-ok-line bg-ok-soft text-ok-ink rounded-lg border px-3 py-2 text-[13px]">
+                        {t('From quote :n: its :count lines will be added to this job.', { n: prefill.quote.number, count: prefill.quote.lines })}
+                    </p>
+                )}
                 <SheetSection title={t('Customer')}>
                     {customer ? (
                         <div className="border-p-line bg-p-soft/40 flex items-center gap-3 rounded-lg border p-3">

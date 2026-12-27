@@ -16,6 +16,7 @@ import {
     CirclePlay,
     Clock3,
     FileCheck2,
+    FileText,
     FileX2,
     Grid3x3,
     HardHat,
@@ -105,6 +106,7 @@ export function useNav(): NavItem[] {
     const status = path === '/jobs' ? (q.get('status') ?? 'open') : null;
     const flag = path === '/jobs' ? q.get('flag') : null;
     const invoices = path === '/invoices' ? (q.get('status') ?? 'all') : null;
+    const quotes = path === '/quotes' ? (q.get('status') ?? 'open') : null;
     const roster = shell?.roster ?? [];
     const working = roster.filter((r) => r.status === 'working');
     const booked = working.reduce((a, r) => a + r.booked, 0);
@@ -192,6 +194,25 @@ export function useNav(): NavItem[] {
                 </>
             ) : undefined,
             foot: shell?.hours && available > 0 ? t(':booked of :total quarters booked', { booked, total: available }) : undefined,
+        },
+        {
+            name: 'quotes',
+            label: t('Quotes'),
+            icon: FileText,
+            href: route('quotes'),
+            active: on('/quotes'),
+            subs: [
+                { key: 'open', label: t('Open quote'), icon: FileText, href: route('quotes'), active: quotes === 'open' },
+                {
+                    key: 'accepted',
+                    label: t('Accepted'),
+                    icon: FileCheck2,
+                    href: route('quotes', { status: 'accepted' }),
+                    active: quotes === 'accepted',
+                },
+                { key: 'declined', label: t('Declined'), icon: FileX2, href: route('quotes', { status: 'declined' }), active: quotes === 'declined' },
+                { key: 'all', label: t('All quotes'), icon: List, href: route('quotes', { status: 'all' }), active: quotes === 'all' },
+            ],
         },
         {
             name: 'invoices',

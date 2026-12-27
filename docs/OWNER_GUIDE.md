@@ -154,6 +154,25 @@ An issued invoice cannot be changed. If something is wrong, press **Anuliuoti s�
 number stays used (so the numbering has no gaps); fix the lines and issue a new invoice with the next number.
 All invoices are listed under **Sąskaitos** (Invoices).
 
+### Quote (price proposal)
+
+When a customer wants to know the price first, make a **quote** instead of an invoice. A quote has its own numbers
+(PAS-0001, PAS-0002 …) and never uses an invoice number.
+
+1. Menu **Pasiūlymai** (Quotes) → **Naujas pasiūlymas** (New quote). Pick the customer (or **Naujas klientas**), the
+   vehicle if you know it, and write the work. Press **Sukurti pasiūlymą** (Create quote).
+2. Add the labour and parts lines exactly as on a job page. The total is shown at the bottom.
+3. **Spausdinti / PDF** (Print or PDF): print it, or choose "Save as PDF" and send it to the customer. The quote says
+   **Galioja iki** (Valid until), 14 days by default; you can change it and add notes under **Redaguoti** (Edit).
+4. When the customer says yes, press **Priimtas: rezervuoti darbą** (Accepted: book a job). The job form opens with the
+   customer, vehicle and work already filled in; choose the mechanic and time and press **Rezervuoti**. All the quote's
+   lines go into the new job. If the job is already booked, use **Pridėti prie jau rezervuoto darbo** (Add to a job
+   already booked) instead.
+5. When the work is done, issue the invoice from the job page as usual: nothing has to be typed again.
+
+If the customer says no, press **Klientas atsisakė** (Customer declined). It can be opened again later. An accepted quote
+is locked and shows which job it went into.
+
 ## 9. Customers
 
 **Klientai** (Customers): all customers with their phone, vehicles, jobs and next visit. Search by name, phone or
