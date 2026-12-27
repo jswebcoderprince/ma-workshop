@@ -143,4 +143,6 @@ Key-value (`key` string unique, `value` json). Keys:
 ## Invoice numbering
 
 Taken inside a DB transaction with a row lock on the `invoice_next_number` setting, so two quick clicks
-cannot produce the same number. Numbers are never reused, including after a void.
+cannot produce the same number. Since 2026-12-28 the number of a voided invoice can be used again (the owner picks it
+in Settings); the voided invoice stays. The generated column `valid_number` with a unique index guarantees one valid
+invoice per number.

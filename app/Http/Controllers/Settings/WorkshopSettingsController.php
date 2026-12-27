@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
-use App\Models\Invoice;
 use App\Scheduling\WorkCalendar;
+use App\Support\Invoicing;
 use App\Support\Settings;
 use App\Support\Workshop;
 use Illuminate\Http\RedirectResponse;
@@ -63,11 +63,11 @@ class WorkshopSettingsController extends Controller
                 'vat_payer' => (bool) Settings::get('vat_payer'),
                 'vat_rate' => (float) Settings::get('vat_rate'),
                 'invoice_series' => $series,
-                'invoice_next_number' => (int) Settings::get('invoice_next_number'),
+                'invoice_next_number' => Invoicing::nextNumber($series),
                 'hourly_rate' => round(((int) Settings::get('hourly_rate_cents')) / 100, 2),
                 'payment_days' => (int) Settings::get('payment_days'),
             ],
-            'minNextNumber' => $this->minNextNumber($series),
+            'freeNumbers' => Invoicing::freeVoidedNumbers($series),
         ]);
     }
 
@@ -83,10 +83,11 @@ class WorkshopSettingsController extends Controller
             'payment_days' => ['required', 'integer', 'min:0', 'max:365'],
         ]);
 
-        // Never let the next number go back to one that was already used in this series.
-        $min = $this->minNextNumber($v['invoice_series']);
-        if ($v['invoice_next_number'] < $min) {
-            return back()->withErrors(['invoice_next_number' => __('Must be at least :min (numbers are never reused).', ['min' => $min])]);
+        // It may go back to the number of a voided invoice, never to one that a valid invoice has.
+        $wanted = (int) $v['invoice_next_number'];
+        $free = Invoicing::nextNumber($v['invoice_series'], $wanted);
+        if ($free !== $wanted) {
+            return back()->withErrors(['invoice_next_number' => __('A valid invoice already has this number. The next free one is :number.', ['number' => $free])]);
         }
 
         return $this->save('settings.invoices', [
@@ -136,10 +137,5 @@ class WorkshopSettingsController extends Controller
         ActivityLog::record($action, null, $values);
 
         return back()->with('status', 'saved');
-    }
-
-    private function minNextNumber(string $series): int
-    {
-        return (int) Invoice::where('series', $series)->max('number') + 1;
     }
 }

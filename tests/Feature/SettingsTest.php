@@ -85,7 +85,7 @@ class SettingsTest extends TestCase
             ->assertSessionHasErrors('invoice_series');
     }
 
-    public function test_invoice_numbers_cannot_go_back_below_an_issued_one(): void
+    public function test_the_next_number_cannot_be_one_a_valid_invoice_has(): void
     {
         $m = Mechanic::create(['name' => 'T', 'vehicle_types' => ['car'], 'work_days' => [1]]);
         $c = Customer::create(['name' => 'C']);

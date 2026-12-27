@@ -154,8 +154,13 @@ Kainų nėra.
 4. **Spausdinti / PDF**: atspausdinkite arba spausdinimo lange pasirinkite „Išsaugoti kaip PDF“, jei norite siųsti
    el. paštu.
 
-Išrašytos sąskaitos keisti negalima. Jei kas nors negerai, paspauskite **Anuliuoti sąskaitą**. Jos numeris lieka
-panaudotas (todėl numeracijoje nėra tarpų); pataisykite eilutes ir išrašykite naują sąskaitą su kitu numeriu. Visos
+Išrašytos sąskaitos keisti negalima. Jei kas nors negerai, paspauskite **Anuliuoti sąskaitą**. Anuliuota
+sąskaita lieka sąraše kaip istorija. Pataisykite eilutes ir išrašykite naują sąskaitą.
+
+**Kaip dar kartą panaudoti anuliuotą numerį:** prieš išrašydami naują sąskaitą, atidarykite **Nustatymai → Sąskaitos**,
+pasirinkite numerį iš anuliuotų sąrašo ir išsaugokite. Dvi galiojančios sąskaitos niekada neturi to paties numerio.
+
+Visos
 sąskaitos pateikiamos skiltyje **Sąskaitos**.
 
 ### Kainų pasiūlymas

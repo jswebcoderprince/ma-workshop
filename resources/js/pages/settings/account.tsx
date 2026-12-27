@@ -5,7 +5,7 @@ import { useForm } from '@inertiajs/react';
 import { Check, KeyRound } from 'lucide-react';
 import type { FormEventHandler } from 'react';
 
-export default function Account({ user }: { user: { name: string; email: string } }) {
+export default function Account({ user, locked }: { user: { name: string; email: string }; locked: boolean }) {
     const t = useT();
     const profile = useForm(user);
     const password = useForm({ current_password: '', password: '', password_confirmation: '' });
@@ -18,6 +18,16 @@ export default function Account({ user }: { user: { name: string; email: string 
         e.preventDefault();
         password.put(route('settings.password'), { preserveScroll: true, onSuccess: () => password.reset() });
     };
+
+    if (locked) {
+        return (
+            <SettingsLayout title={t('Account')} description={t('Your login to this app.')}>
+                <p className="font-semibold">{user.name}</p>
+                <p className="text-fg-2">{user.email}</p>
+                <p className="text-muted-foreground mt-3 text-[13.5px]">{t('This developer login can only be changed on the server.')}</p>
+            </SettingsLayout>
+        );
+    }
 
     return (
         <SettingsLayout title={t('Account')} description={t('Your login to this app.')}>

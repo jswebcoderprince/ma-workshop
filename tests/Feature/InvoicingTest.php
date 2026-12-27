@@ -11,13 +11,14 @@ use App\Models\Vehicle;
 use App\Models\WorkOrder;
 use App\Support\Invoicing;
 use App\Support\Settings;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
-/** Job lines, invoice numbers, VAT and voiding (docs/SCOPE.md: simple invoices, numbers never reused). */
+/** Job lines, invoice numbers, VAT and voiding (docs/SCOPE.md: simple invoices, one valid invoice per number). */
 class InvoicingTest extends TestCase
 {
     use RefreshDatabase;
@@ -136,11 +137,72 @@ class InvoicingTest extends TestCase
         $numbers = Invoice::orderBy('id')->get()->map->displayNumber()->all();
         $this->assertSame(['MAE-0001', 'MAE-0002'], $numbers);
         $this->assertSame(Invoice::latest('id')->first()->id, $this->job->invoice()->first()->id);
-        // Never reused, even if someone sets the counter back.
-        Settings::set('invoice_next_number', 1);
-        $this->post('/invoices/'.Invoice::latest('id')->first()->id.'/void');
+    }
+
+    /** Client request 2026-12-27: 18 is valid, 19 and 20 are voided, the next invoice should be 19 again. */
+    public function test_a_voided_number_can_be_used_again_and_the_voided_invoice_stays(): void
+    {
+        $this->addLines();
+        Settings::set('invoice_next_number', 18);
         $this->issue();
-        $this->assertSame('MAE-0003', Invoice::latest('id')->first()->displayNumber());
+        $jobs = [2 => $this->anotherJob(), 3 => $this->anotherJob()];
+        foreach ([19, 20] as $n) {
+            $this->issueFor($jobs[2]);
+            $this->post('/invoices/'.Invoice::latest('id')->first()->id.'/void');
+        }
+        $this->get('/settings/invoices')->assertInertia(fn ($page) => $page->where('values.invoice_next_number', 21)->where('freeNumbers', [20, 19]));
+
+        $payload = ['vat_payer' => true, 'vat_rate' => 0, 'invoice_series' => 'MAE', 'hourly_rate' => 35, 'payment_days' => 2];
+        $this->patch('/settings/invoices', $payload + ['invoice_next_number' => 18])->assertSessionHasErrors('invoice_next_number');
+        $this->patch('/settings/invoices', $payload + ['invoice_next_number' => 19])->assertSessionHasNoErrors();
+        $this->get("/jobs/{$jobs[2]->id}")->assertInertia(fn ($page) => $page->where('billing.nextNumber', 'MAE-0019'));
+
+        $this->issueFor($jobs[2])->assertSessionHasNoErrors();
+        $this->issueFor($jobs[3])->assertSessionHasNoErrors();
+
+        $this->assertSame([18, 19, 20], Invoice::whereNull('voided_at')->orderBy('id')->pluck('number')->all());
+        $this->assertSame([19, 20], Invoice::whereNotNull('voided_at')->orderBy('id')->pluck('number')->all());
+        $this->assertSame(21, (int) Settings::get('invoice_next_number'));
+        $this->get('/settings/invoices')->assertInertia(fn ($page) => $page->where('freeNumbers', []));
+        $this->get('/invoices')->assertOk()->assertInertia(fn ($page) => $page->has('invoices.data', 5));
+    }
+
+    public function test_filling_an_old_gap_goes_on_after_the_last_valid_invoice(): void
+    {
+        $this->addLines();
+        $this->issue(); // 1
+        $this->post('/invoices/'.Invoice::sole()->id.'/void');
+        $this->issue(); // 2
+        $this->issueFor($this->anotherJob()); // 3
+        Settings::set('invoice_next_number', 1);
+
+        $this->issueFor($this->anotherJob());
+        $this->issueFor($this->anotherJob());
+
+        $this->assertSame([2, 3, 1, 4], Invoice::whereNull('voided_at')->orderBy('id')->pluck('number')->all());
+    }
+
+    public function test_the_database_refuses_two_valid_invoices_with_one_number(): void
+    {
+        $this->addLines();
+        $this->issue();
+        $copy = Invoice::sole()->replicate(['valid_number'])->fill(['work_order_id' => $this->anotherJob()->id]);
+
+        $this->expectException(UniqueConstraintViolationException::class);
+        $copy->save();
+    }
+
+    private function anotherJob(): WorkOrder
+    {
+        $job = WorkOrder::create(['customer_id' => $this->job->customer_id, 'mechanic_id' => $this->job->mechanic_id, 'description' => 'x', 'start_date' => '2026-11-26', 'start_quarter' => 0, 'duration_quarters' => 1]);
+        $job->lines()->create(['kind' => 'labour', 'description' => 'x', 'quantity' => 1, 'unit' => 'h', 'unit_price_cents' => 1000]);
+
+        return $job;
+    }
+
+    private function issueFor(WorkOrder $job): TestResponse
+    {
+        return $this->post("/jobs/{$job->id}/invoice", ['issued_on' => '2026-11-23', 'due_on' => '2026-12-07']);
     }
 
     public function test_jobs_with_invoices_cannot_be_deleted_even_when_voided(): void

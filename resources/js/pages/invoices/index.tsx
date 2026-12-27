@@ -50,7 +50,7 @@ export default function Invoices({ filters, invoices, summary }: Props) {
                 </Figure>
                 <Figure label={t('Invoiced in :month', { month: monthName(summary.lastMonth) })} value={money(summary.lastMonthTotal, locale)} />
                 <Figure label={t('Voided')} value={String(summary.voided)}>
-                    {t('Numbers stay used')}
+                    {t('Kept as history')}
                 </Figure>
             </div>
 

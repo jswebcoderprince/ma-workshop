@@ -169,9 +169,8 @@ class JobController extends Controller
     private function nextInvoiceNumber(): string
     {
         $series = (string) Settings::get('invoice_series');
-        $used = (int) Invoice::query()->where('series', $series)->max('number');
 
-        return $series.'-'.str_pad((string) max((int) Settings::get('invoice_next_number'), $used + 1), 4, '0', STR_PAD_LEFT);
+        return $series.'-'.str_pad((string) Invoicing::nextNumber($series), 4, '0', STR_PAD_LEFT);
     }
 
     /** @return array<string, mixed> */

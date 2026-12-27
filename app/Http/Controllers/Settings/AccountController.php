@@ -19,11 +19,13 @@ class AccountController extends Controller
     {
         return Inertia::render('settings/account', [
             'user' => $request->user()->only('name', 'email'),
+            'locked' => (bool) $request->user()->is_developer,
         ]);
     }
 
     public function updateProfile(ProfileUpdateRequest $request): RedirectResponse
     {
+        $this->denyDeveloper($request);
         $request->user()->fill($request->validated())->save();
         ActivityLog::record('account.updated', $request->user());
 
@@ -32,6 +34,7 @@ class AccountController extends Controller
 
     public function updatePassword(Request $request): RedirectResponse
     {
+        $this->denyDeveloper($request);
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],
@@ -41,5 +44,11 @@ class AccountController extends Controller
         ActivityLog::record('account.password', $request->user());
 
         return back()->with('status', 'saved');
+    }
+
+    /** The developer login changes only on the server (php artisan workshop:developer). */
+    private function denyDeveloper(Request $request): void
+    {
+        abort_if((bool) $request->user()->is_developer, 403);
     }
 }

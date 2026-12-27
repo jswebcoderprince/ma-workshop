@@ -150,8 +150,12 @@ customer, vehicle, work to be done, dates, and empty lines for parts, hours and 
 3. Press **Išrašyti sąskaitą MAE-…** (Issue invoice). The invoice gets the next number and the lines are locked.
 4. **Spausdinti / PDF** (Print or PDF): print it, or choose "Save as PDF" in the print window to e-mail it.
 
-An issued invoice cannot be changed. If something is wrong, press **Anuliuoti sąskaitą** (Void invoice). Its
-number stays used (so the numbering has no gaps); fix the lines and issue a new invoice with the next number.
+An issued invoice cannot be changed. If something is wrong, press **Anuliuoti sąskaitą** (Void invoice). The
+voided invoice stays in the list as history. Fix the lines and issue a new invoice.
+
+**To use the voided number again:** **Nustatymai → Sąskaitos** (Settings → Invoices), pick the number from the list of
+voided ones and save, before issuing the new invoice. Two valid invoices can never have the same number.
+
 All invoices are listed under **Sąskaitos** (Invoices).
 
 ### Quote (price proposal)

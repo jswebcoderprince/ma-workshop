@@ -124,7 +124,7 @@ class InvoiceController extends Controller
         ]);
     }
 
-    /** The number stays used; the job can get a new invoice with the next number. */
+    /** Stays on record with its number; the job can get a new invoice, and the number can be used again (Settings). */
     public function void(Invoice $invoice): RedirectResponse
     {
         if ($invoice->voided_at === null) {

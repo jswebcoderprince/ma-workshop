@@ -60,6 +60,8 @@ Anything new goes to version 2 with its own estimate.
 | 2026-11-22 | Store customer contact and vehicle details for reuse. | Client answer 5 |
 | 2026-11-22 | Website enquiries later; v1 is internal scheduling. | Client answer 6 |
 | 2026-11-23 | "Could move earlier" is a suggestion list; moved bookings stay highlighted until "Customer informed". Overlaps allowed with a warning. Saturday = 2 quarters. | Client: "Yea that sounds good. Do as you think its the best." |
+| 2026-12-27 | A voided invoice's number can be used again; replaces "numbers are never reused". The client should confirm this with their accountant. | Client request (WhatsApp) |
+| 2026-12-28 | Developer support login beside the owner's. Created and changed only with `php artisan workshop:developer`. | Internal |
 | 2026-12-27 | Quotations: a price proposal with labour and parts, printed as PDF, own numbers (PAS-0001) so no invoice number is used; when accepted, its lines go into a new or booked job and the job's invoice is issued as before. | Client request (WhatsApp) |
 | 2026-11-23 | Add job cards and simple invoices (see table above). | Client request + our reply |
 | 2026-11-23 | Standalone Laravel + React web app on `workshop.maenginelab.lt`, client's existing Hostinger plan. | Internal |
@@ -73,7 +75,7 @@ These follow from the rules above. Change them here if the client disagrees.
 - A job's end date only skips days the **workshop** is closed. If it runs into the mechanic's own day off, that is shown as a warning, not moved.
 - Moving a booking to another date sets "customer to contact" in both directions (earlier and later). Changing only the mechanic does not.
 - "Completed now" on a job in progress shortens it to the current quarter. That is what opens the gap for "Could move earlier".
-- Invoice numbers: one series (default `MAE`), starting at 0001, never reused. An issued invoice cannot be edited, only voided.
+- Invoice numbers: one series (default `MAE`), starting at 0001, one valid invoice per number. A voided invoice's number can be used again; the voided one stays as history (client request 2026-12-27). An issued invoice cannot be edited, only voided.
 - A voided invoice stays on record with its number. The job's lines unlock, and a new invoice gets the next number.
   A job that ever had an invoice cannot be deleted.
 - Line prices are typed without VAT. VAT (Settings, default 21 %) is worked out once on the invoice total.
